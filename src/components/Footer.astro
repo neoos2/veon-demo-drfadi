@@ -1,0 +1,40 @@
+---
+// Footer: continuation of the black field — white logo, contacts left, future pages right, legal line (R-008, R-012).
+// Also holds the 390 bottom bar «Зателефонувати / Маршрут» (R-002).
+import FutureLink from "./FutureLink.astro";
+import { clinic, hours } from "../data/clinic";
+const pages = ["Послуги", "Ціни", "Лікарі", "Наші роботи", "Відгуки", "Акції", "Про клініку", "Блог", "Контакти"];
+---
+<footer class="site-footer on-dark">
+  <div class="container site-footer__grid">
+    <div class="site-footer__brand">
+      <a class="logo logo--footer" href="#top" aria-label="New Dent: на початок сторінки">
+        <img src="logo.webp" alt="" width="500" height="234" loading="lazy" />
+      </a>
+      <p class="site-footer__name">{clinic.altName}</p>
+      <ul class="site-footer__contacts">
+        <li><a class="site-footer__phone" href={clinic.phoneHref}>{clinic.phoneText}</a></li>
+        <li><a href={clinic.mapHref} target="_blank" rel="noopener">{clinic.street}</a>, {clinic.city}</li>
+        <li class="site-footer__hours">{hours.map((h) => <span class="nowrap">{h.days} {h.days === "Нд" ? "— " : ""}{h.time}</span>)}</li>
+        <li><a href={`mailto:${clinic.email}`}>{clinic.email}</a></li>
+      </ul>
+    </div>
+    <nav class="site-footer__nav" aria-label="Розділи сайту">
+      <ul>
+        {pages.map((p) => <li><FutureLink>{p}</FutureLink></li>)}
+      </ul>
+      <ul class="site-footer__social">
+        <li><a href={clinic.instagram} target="_blank" rel="noopener">Instagram</a></li>
+        <li><a href={clinic.facebook} target="_blank" rel="noopener">Facebook</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="container site-footer__legal">
+    <p>{clinic.legal}. {clinic.license}.</p>
+    <p class="site-footer__docs"><FutureLink>Ліцензія, PDF</FutureLink><FutureLink>Договір публічної оферти</FutureLink></p>
+  </div>
+</footer>
+<div class="callbar" data-rec="R-002,G-R002,MA-R006">
+  <a class="callbar__btn callbar__btn--call" href={clinic.phoneHref}>Зателефонувати</a>
+  <a class="callbar__btn callbar__btn--route" href={clinic.routeHref} target="_blank" rel="noopener">Маршрут</a>
+</div>

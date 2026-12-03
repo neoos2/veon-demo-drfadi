@@ -1,0 +1,47 @@
+---
+// Light header bar: ink logo → #top, 6 anchors (R-005), phone as text on the right (R-001).
+// 390: phone icon + menu (details/summary works without JS).
+import { clinic } from "../data/clinic";
+const links = [
+  { href: "#services", label: "Послуги" },
+  { href: "#first-visit", label: "Перший візит" },
+  { href: "#doctors", label: "Лікарі" },
+  { href: "#results", label: "Роботи" },
+  { href: "#reviews", label: "Відгуки" },
+  { href: "#contacts", label: "Контакти" },
+];
+---
+<header class="site-header">
+  <div class="container site-header__in">
+    <a class="logo" href="#top" aria-label="New Dent, стоматологія доктора Фаді: на початок сторінки">
+      <img class="logo__img" src="logo.webp" alt="" width="500" height="234" />
+    </a>
+    <nav class="nav" aria-label="Головне меню" data-rec="R-005,SE-R002">
+      <ul class="nav__list">
+        {links.map((l) => <li><a class="nav__link" href={l.href}>{l.label}</a></li>)}
+      </ul>
+    </nav>
+    <a class="header-phone" href={clinic.phoneHref} data-rec="R-001,SE-R004">
+      <span class="header-phone__text">{clinic.phoneText}</span>
+      <svg class="header-phone__icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M6.6 2.8 9.4 6c.5.6.5 1.4 0 2L8 9.6c1 2.3 3.1 4.4 5.4 5.4l1.6-1.4c.6-.5 1.4-.5 2 0l3.2 2.8c.6.5.6 1.4.1 2l-1.6 1.8c-.8.9-2 1.2-3.1.9C9.9 19.6 4.4 14.1 2.9 8.4c-.3-1.1 0-2.3.9-3.1L5.6 2.7c.3-.3.7-.2 1 .1Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      <span class="visually-hidden header-phone__sr">Зателефонувати</span>
+    </a>
+    <details class="menu">
+      <summary class="menu__toggle">
+        <span class="menu__bars" aria-hidden="true"></span>
+        <span class="menu__label">Меню</span>
+      </summary>
+      <div class="menu__panel">
+        <ul class="menu__list">
+          {links.map((l) => <li><a class="menu__link" href={l.href}>{l.label}</a></li>)}
+        </ul>
+        <ul class="menu__contacts">
+          <li><a class="menu__contact menu__contact--phone" href={clinic.phoneHref}>{clinic.phoneText}</a></li>
+          <li><a class="menu__contact" href={clinic.mapHref} target="_blank" rel="noopener">Маршрут: {clinic.street}</a></li>
+          <li><a class="menu__contact" href={clinic.instagram} target="_blank" rel="noopener">Instagram</a></li>
+          <li><a class="menu__contact" href={clinic.facebook} target="_blank" rel="noopener">Facebook</a></li>
+        </ul>
+      </div>
+    </details>
+  </div>
+</header>

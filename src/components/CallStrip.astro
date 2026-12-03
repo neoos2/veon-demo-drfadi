@@ -1,0 +1,12 @@
+---
+// Short repeat of the call action after key blocks (R-003): one line, not a banner.
+import PhoneButton from "./PhoneButton.astro";
+interface Props { text: string; dark?: boolean; }
+const { text, dark = false } = Astro.props;
+---
+<div class:list={["callstrip", { "callstrip--dark": dark }]} data-rec="R-003">
+  <div class="container callstrip__in">
+    <p class="callstrip__text">{text}</p>
+    <PhoneButton />
+  </div>
+</div>

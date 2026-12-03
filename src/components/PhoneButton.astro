@@ -1,0 +1,10 @@
+---
+// Primary action: yellow button with the clinic number (tel: without spaces, SE-R004).
+import { clinic } from "../data/clinic";
+interface Props { label?: string; class?: string; rec?: string; }
+const { label = "Записатися:", class: cls, rec = "SE-R004" } = Astro.props;
+---
+<a class:list={["btn", "btn--call", cls]} href={clinic.phoneHref} data-rec={rec}>
+  <svg class="btn__icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M6.6 2.8 9.4 6c.5.6.5 1.4 0 2L8 9.6c1 2.3 3.1 4.4 5.4 5.4l1.6-1.4c.6-.5 1.4-.5 2 0l3.2 2.8c.6.5.6 1.4.1 2l-1.6 1.8c-.8.9-2 1.2-3.1.9C9.9 19.6 4.4 14.1 2.9 8.4c-.3-1.1 0-2.3.9-3.1L5.6 2.7c.3-.3.7-.2 1 .1Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+  <span>{label} <span class="nowrap">{clinic.phoneText}</span></span>
+</a>
